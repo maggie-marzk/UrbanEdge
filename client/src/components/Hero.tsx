@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 import heroImage from "@assets/generated_images/Hero_lifestyle_fashion_shot_73218562.png";
 
 export default function Hero() {
+  const [, navigate] = useLocation();
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
@@ -25,7 +28,7 @@ export default function Hero() {
             size="lg"
             className="bg-white/90 text-black hover:bg-white backdrop-blur-sm border border-white/20 px-8 h-12 rounded-none font-medium tracking-wide"
             data-testid="button-shop-now"
-            onClick={() => console.log('Shop Now clicked')}
+            onClick={() => navigate('/shop')}
           >
             Shop Now
           </Button>
@@ -34,7 +37,7 @@ export default function Hero() {
             variant="outline"
             className="bg-transparent text-white border-white/40 hover:bg-white/10 backdrop-blur-sm px-8 h-12 rounded-none font-medium tracking-wide"
             data-testid="button-view-collections"
-            onClick={() => console.log('View Collections clicked')}
+            onClick={() => navigate('/collections')}
           >
             View Collections
           </Button>
