@@ -33,14 +33,14 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
             <nav className="hidden md:flex items-center space-x-8">
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
-                  <a
-                    className={`text-sm font-medium tracking-wide transition-colors hover-elevate px-3 py-2 rounded-md ${
+                  <span
+                    className={`text-sm font-medium tracking-wide transition-colors hover-elevate px-3 py-2 rounded-md cursor-pointer ${
                       location === link.href ? "text-foreground" : "text-muted-foreground"
                     }`}
                     data-testid={`link-${link.label.toLowerCase()}`}
                   >
                     {link.label}
-                  </a>
+                  </span>
                 </Link>
               ))}
             </nav>
@@ -108,12 +108,12 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
             <nav className="flex flex-col space-y-4">
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
-                  <a
-                    className="text-2xl font-serif py-4 block hover-elevate px-4 rounded-md"
+                  <span
+                    className="text-2xl font-serif py-4 block hover-elevate px-4 rounded-md cursor-pointer"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {link.label}
-                  </a>
+                  </span>
                 </Link>
               ))}
             </nav>
